@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define $T$ on the natural numbers by",
+      "id": "natural-map",
+      "lean_fragment": "let step : ℕ → ℕ := fun n =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n/2 & \\text{if } n \\equiv 0 \\pmod{2}",
+      "id": "even-step",
+      "lean_fragment": "if n % 2 = 0 then n / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(3n+1)/2 & \\text{if } n \\equiv 1 \\pmod{2}",
+      "id": "odd-step",
+      "lean_fragment": "if n % 2 = 0 then n / 2 else (3 * n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$",
+      "id": "positive-start",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there a positive integer $k$",
+      "id": "positive-step-count",
+      "lean_fragment": "∃ k : ℕ, 1 ≤ k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$T^{\\circ k}(m)=1$",
+      "id": "iterate-reaches-one",
+      "lean_fragment": "Nat.rec (motive := fun _ => ℕ) m (fun _ previous => step previous) k = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8aeda74c199ceda1e93eead025e06520d4ba016f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the shortcut map on natural numbers and states the entire positive-step question. A proof supplies a positive hitting time for every positive start. A disproof can exhibit a positive start whose entire sequence of positive-time iterates avoids one.",
+      "credit": "The conjecture is traditionally attributed to Lothar Collatz, whose 1986 article recounts its history. Jeffrey C. Lagarias explains the standard and shortcut maps, Thomas F. Bloom records the positive-step question in Erdős Problems 1135, and the Formal Conjectures Authors give a Lean statement of the standard-step version. Terence Tao proved an orbit-minimum bound for a set of starts of logarithmic density one. David Bařina reported computational verification for all positive starts below two to the seventy-first power.",
+      "motivation": "The Collatz conjecture links a local parity rule to a global question about integer orbits. An even step halves the current value, while an odd step can increase it. The question asks whether every positive starting value eventually reaches one under repeated application of the same rule.",
+      "statement": "Define $T$ on the natural numbers by\n\n$$\nT(n)=\\begin{cases}\nn/2 & \\text{if } n \\equiv 0 \\pmod{2},\\\\\n(3n+1)/2 & \\text{if } n \\equiv 1 \\pmod{2}.\n\\end{cases}\n$$\n\nFor every positive integer $m$, is there a positive integer $k$ such that $T^{\\circ k}(m)=1$?",
+      "title": "The Collatz conjecture on reaching one from every positive integer"
+    },
+    "zh": {
+      "contribution": "Lean 目标在自然数上定义合并步映射，并表达完整的正步数问题。证明须为任意正整数起点确立一次在正步数到达一的见证。否证可以给出一个在每个正步数都避开一的正整数起点。",
+      "credit": "猜想通常归于洛塔尔·科拉茨。他在 1986 年的文章中回顾了问题的历史。杰弗里·拉加里亚斯解释了标准步和合并步映射，托马斯·布卢姆在 Erdős Problems 第 1135 题收录了明确要求正步数的表述。Formal Conjectures 作者用 Lean 陈述了标准步猜想。陶哲轩证明了适用于对数密度为一的起点集合的轨道最小值界。戴维·巴日纳报告了对小于二的七十一次方的全部正整数起点的计算验证。",
+      "motivation": "科拉茨猜想从一条按奇偶性决定的规则出发，问所有正整数轨道是否都到达一。偶数步把当前值减半，奇数步则可能让它增大。",
+      "statement": "在自然数上定义映射 $T$ 如下。\n\n$$\nT(n)=\\begin{cases}\nn/2 & n \\equiv 0 \\pmod{2},\\\\\n(3n+1)/2 & n \\equiv 1 \\pmod{2}.\n\\end{cases}\n$$\n\n对每个正整数 $m$，是否都存在正整数 $k$，使得 $T^{\\circ k}(m)=1$？",
+      "title": "科拉茨猜想中每个正整数的轨道都到达一"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-172504-BC47-CollatzConjectureReachesOne",
+  "review_scope": {
+    "boundary_cases": "The even branch defines T(0) = 0, and the start condition excludes zero. The recursion at index zero yields m, and the witness condition excludes index zero. The smallest admissible start follows T(1) = 2 and T(2) = 1, so it has the positive witness k = 2. The start m = 2 has k = 1.",
+    "correspondence": {
+      "conclusion": "For each admissible m there is a possibly m-dependent positive count k at which the recursively computed natural number equals one. This is exact equality at a finite time. Any positive hitting time works, and the return time of two serves when m is one.",
+      "correspondence": "The source f, the frozen T, and Lean step agree pointwise because the two remainder cases exhaust natural numbers and their selected numerators are divisible by two. The defining equations of Nat.rec identify the recursively computed state with T iterated k times by induction on k. The Lean bounds on m and k select exactly the positive integers in the source.",
+      "definitions": "Lean binds step as an endofunction on the natural numbers. It sends a current state n with remainder zero modulo two to n divided by two. A remainder of one selects the exact quotient of 3n + 1 by two. Nat.rec with constant natural-number motive starts at m and applies step once to the preceding value at each successor index.",
+      "hypotheses": "The outer implication applies the sole restriction 1 ≤ m to a universally quantified natural-number start. Within that implication the existential witness k is a natural number whose positivity is conjoined with the orbit equality. The branch test selects the rule at each current iterate. It imposes no parity restriction on m or on k.",
+      "reviewer": "site-review-0vgZir12UkIUHqWymAaOIWsRFf99ZlCdZMi1k6R_AKk",
+      "scope": "The target covers the one universal hitting question in Bloom's problem box, including the two formulas it uses to define the map. A proof settles the affirmative assertion for all positive starts. Classically a negation yields a positive start for which the orbit differs from one at every positive index.",
+      "source_statement": "The problem box of Thomas F. Bloom's Erdős Problems 1135 defines a natural-number map f with one rule for even inputs and one for odd inputs. It asks, for every integer m at least one, whether there exists an integer k at least one such that the kth iterate of f at m equals one. The frozen English and Chinese statements call the same map T."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines a closed proposition using natural-number arithmetic, order, equality, a decidable parity test, and Nat.rec. The map and its iteration are specified locally. The pinned Formal Conjectures source provides a comparison statement. Lagarias's account and the saved bibliography provide mathematical and historical context. The review is based on source inspection and mathematical reasoning.",
+    "domains": "The function maps every natural number to a natural number. The starting values and permitted witness indices range over the positive natural numbers, with no upper bounds. Positive even inputs yield a quotient at least one and odd inputs yield a quotient at least two, so an orbit started in the positive domain stays there.",
+    "nonvacuity": "Both starting values one and two satisfy the antecedent and exercise distinct branches. Each supplies the same positive index for the witness bound and the orbit equality. These boundary examples leave a universal obligation over all positive natural numbers.",
+    "preparer": "site-publication-8aeda74c199ceda1e93eead025e06520d4ba016f",
+    "reviewer": "site-review-0vgZir12UkIUHqWymAaOIWsRFf99ZlCdZMi1k6R_AKk",
+    "source_sha256": "9459fc27edb76e1cbaf6f0cdc8a61d765da20c35d81bdd7f146c5e56ed052a60",
+    "target_digest": "a24bfb5a279b1d3dec7aa1baab2166a2ef7766b0ec9d97fed3ea37bfc5111f6a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lothar Collatz"
+    ],
+    "locator": "Collatz’s 1986 historical account, pp. 9–11. The conjecture and its equivalent shortcut map are explicit in Section 1 of Lagarias’s Overview and in the problem box of Erdős Problems 1135.",
+    "path": "README.md",
+    "prior_credit": "Lothar Collatz is the customary proposer. Jeffrey C. Lagarias documents the history and explains the equivalence of the two iteration rules. Thomas F. Bloom records the positive-step version. The Formal Conjectures Authors formalized the equivalent standard-step statement. Terence Tao proved an almost-everywhere orbit-minimum bound and David Bařina led computational verification over a finite range. 本题沿用洛塔尔·科拉茨的原猜想。拉加里亚斯梳理了历史及两种迭代定义的等价关系。布卢姆整理了迭代次数为正的题面。Formal Conjectures 作者形式化了等价的普通单步表述。陶哲轩给出了几乎处处成立的轨道最小值界，巴日纳主持了有限范围内的计算验证。",
+    "revision": "8aeda74c199ceda1e93eead025e06520d4ba016f",
+    "sha256": "9459fc27edb76e1cbaf6f0cdc8a61d765da20c35d81bdd7f146c5e56ed052a60"
+  },
+  "source_digest": "9459fc27edb76e1cbaf6f0cdc8a61d765da20c35d81bdd7f146c5e56ed052a60",
+  "sources": {
+    "README.md": {
+      "sha256": "9459fc27edb76e1cbaf6f0cdc8a61d765da20c35d81bdd7f146c5e56ed052a60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet step : ℕ → ℕ := fun n =>\n  if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n∀ m : ℕ, 1 ≤ m → ∃ k : ℕ, 1 ≤ k ∧\n  Nat.rec (motive := fun _ => ℕ) m (fun _ previous => step previous) k = 1\n)\n",
+    "state": "preparing",
+    "target_digest": "a24bfb5a279b1d3dec7aa1baab2166a2ef7766b0ec9d97fed3ea37bfc5111f6a"
+  },
+  "target_id": "proposition"
+}
