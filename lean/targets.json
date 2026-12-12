@@ -24,6 +24,30 @@
           "value": "这个命题明确了从任一正整数出发的科拉茨轨道到达一的含义，可用于核验全称证明或给出永不到达一的反例轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "The even branch defines T(0) = 0, and the start condition excludes zero. The recursion at index zero yields m, and the witness condition excludes index zero. The smallest admissible start follows T(1) = 2 and T(2) = 1, so it has the positive witness k = 2. The start m = 2 has k = 1.",
+        "correspondence": {
+          "conclusion": "For each admissible m there is a possibly m-dependent positive count k at which the recursively computed natural number equals one. This is exact equality at a finite time. Any positive hitting time works, and the return time of two serves when m is one.",
+          "correspondence": "The source f, the frozen T, and Lean step agree pointwise because the two remainder cases exhaust natural numbers and their selected numerators are divisible by two. The defining equations of Nat.rec identify the recursively computed state with T iterated k times by induction on k. The Lean bounds on m and k select exactly the positive integers in the source.",
+          "definitions": "Lean binds step as an endofunction on the natural numbers. It sends a current state n with remainder zero modulo two to n divided by two. A remainder of one selects the exact quotient of 3n + 1 by two. Nat.rec with constant natural-number motive starts at m and applies step once to the preceding value at each successor index.",
+          "hypotheses": "The outer implication applies the sole restriction 1 ≤ m to a universally quantified natural-number start. Within that implication the existential witness k is a natural number whose positivity is conjoined with the orbit equality. The branch test selects the rule at each current iterate. It imposes no parity restriction on m or on k.",
+          "reviewer": "site-review-0vgZir12UkIUHqWymAaOIWsRFf99ZlCdZMi1k6R_AKk",
+          "scope": "The target covers the one universal hitting question in Bloom's problem box, including the two formulas it uses to define the map. A proof settles the affirmative assertion for all positive starts. Classically a negation yields a positive start for which the orbit differs from one at every positive index.",
+          "source_statement": "The problem box of Thomas F. Bloom's Erdős Problems 1135 defines a natural-number map f with one rule for even inputs and one for odd inputs. It asks, for every integer m at least one, whether there exists an integer k at least one such that the kth iterate of f at m equals one. The frozen English and Chinese statements call the same map T."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines a closed proposition using natural-number arithmetic, order, equality, a decidable parity test, and Nat.rec. The map and its iteration are specified locally. The pinned Formal Conjectures source provides a comparison statement. Lagarias's account and the saved bibliography provide mathematical and historical context. The review is based on source inspection and mathematical reasoning.",
+        "domains": "The function maps every natural number to a natural number. The starting values and permitted witness indices range over the positive natural numbers, with no upper bounds. Positive even inputs yield a quotient at least one and odd inputs yield a quotient at least two, so an orbit started in the positive domain stays there.",
+        "evidence": {
+          "audit_sha256": "1c80a43c8bab684bea4890a312ee062cdae2bb77bcb84f0936c0efdb7061e27d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30bcfa6d64b0cbc81263c1b0e2f7f7e595c08af3b647f74bc66a2cf0901e555b"
+        },
+        "nonvacuity": "Both starting values one and two satisfy the antecedent and exercise distinct branches. Each supplies the same positive index for the witness bound and the orbit equality. These boundary examples leave a universal obligation over all positive natural numbers.",
+        "preparer": "site-publication-8aeda74c199ceda1e93eead025e06520d4ba016f",
+        "reviewer": "site-review-0vgZir12UkIUHqWymAaOIWsRFf99ZlCdZMi1k6R_AKk",
+        "source_sha256": "9459fc27edb76e1cbaf6f0cdc8a61d765da20c35d81bdd7f146c5e56ed052a60",
+        "target_digest": "a24bfb5a279b1d3dec7aa1baab2166a2ef7766b0ec9d97fed3ea37bfc5111f6a"
+      },
       "source": {
         "authors": [
           "Lothar Collatz"
@@ -34,7 +58,7 @@
         "revision": "8aeda74c199ceda1e93eead025e06520d4ba016f",
         "sha256": "9459fc27edb76e1cbaf6f0cdc8a61d765da20c35d81bdd7f146c5e56ed052a60"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a24bfb5a279b1d3dec7aa1baab2166a2ef7766b0ec9d97fed3ea37bfc5111f6a"
     }
   }

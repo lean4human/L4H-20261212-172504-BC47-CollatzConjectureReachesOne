@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural-number domain includes 0, which has remainder zero and is sent to 0. The main assertion then restricts its initial input to m ≥ 1, excluding the orbit that stays at zero.",
+      "clause": "natural-map",
+      "conclusion": "Every application in the recurrence uses this same function. In particular, the next iterate is computed from the current natural-number state and its parity.",
+      "definitions": "The local definition step : ℕ → ℕ assigns a single natural number to each natural number. It is the initial definition of f in Bloom's problem box and the map named T in both frozen readings.",
+      "dependencies": "The type ℕ fixes the domain and codomain and selects natural-number remainder, arithmetic, and division. Decidable equality on natural numbers makes the if expression total, and the two evaluated branches supply values of the declared codomain.",
+      "hypotheses": "The map is defined for every natural input. The test n % 2 = 0 selects a formula for that input, while the separate hypothesis 1 ≤ m limits the starting values in the proposition.",
+      "nonvacuity": "Both branches occur within the positive starting domain. The even input 2 maps to 1, and the odd input 1 maps to 2. The map therefore supplies the concrete two-step return from one.",
+      "quantifiers": "The binder fun n gives one output for each input n of type ℕ. It defines the map before the conjecture quantifies over its positive starting value m and over a hitting index k.",
+      "scope_and_credit": "Bloom's problem box supplies the full map specification and Lagarias's 2010 overview describes the same shortcut map. The pinned Formal Conjectures canonical module names the pointwise equivalent function collatzShortcut.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the branch returns 0. At n = 2, the smallest positive even input, it returns 1. These two inputs show the map's behavior on both sides of the source's starting bound.",
+      "clause": "even-step",
+      "conclusion": "For n = 2q, step n equals q, which is the n/2 in the source. When n is positive, q is at least one, so this branch preserves positivity.",
+      "definitions": "The test n % 2 = 0 is exactly the congruence n ≡ 0 modulo two in the frozen English and Chinese formulas. The then term n / 2 is natural-number division.",
+      "dependencies": "This match uses the natural-number remainder and quotient relation for the positive divisor 2. The even branch gives the same update under both the shortcut and standard functions.",
+      "hypotheses": "Remainder zero supplies the required divisibility of n by 2. Because 2 is positive and n = 2q in this branch, natural-number division returns q exactly.",
+      "nonvacuity": "The allowed start m = 2 reaches one at k = 1 by this branch. Larger even values are also admissible, and the same formula applies each time their trajectories visit an even value.",
+      "quantifiers": "For every natural input n in the even branch, write n = 2q for some natural q. This is a statement about any current orbit state, including a state reached after earlier iterations.",
+      "scope_and_credit": "Bloom's even formula and Lagarias's shortcut map both use n/2 here. The pinned collatzStep definition agrees at even values, so each even shortcut step corresponds to precisely one application of that standard rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest odd input n = 1 gives 2. The next odd input n = 3 gives 5. The excluded start zero belongs to the even branch, and neither odd example requires rounding the quotient.",
+      "clause": "odd-step",
+      "conclusion": "The branch gives the source value (3n + 1)/2 as a natural integer. Its value is at least two, so the orbit stays positive after applying the odd rule.",
+      "definitions": "The else expression (3 * n + 1) / 2 implements the frozen odd branch. Substituting n = 2q + 1 yields numerator 6q + 4 = 2(3q + 2), so natural-number division returns exactly 3q + 2.",
+      "dependencies": "The argument uses the two possible remainders modulo 2 and the identity 3(2q + 1) + 1 = 2(3q + 2). In the standard orbit, 3n + 1 is an even intermediate at least four, and the next standard step halves it.",
+      "hypotheses": "The complement of remainder zero supplies oddness because the divisor is two. Oddness supplies divisibility of 3n + 1 by two, and every natural odd input is at least one.",
+      "nonvacuity": "The allowed initial state m = 1 exercises this branch at the first step. Following it with the even step at two gives the positive return to one required by the source question.",
+      "quantifiers": "For every natural n for which the even test is false, the remainder modulo two is one. Write such an n as 2q + 1 with q a natural number, whether n is the starting value or a later state.",
+      "scope_and_credit": "Bloom and Lagarias specify the shortcut odd formula. The canonical Formal Conjectures standard rule uses the intermediate 3n + 1, while its separate collatzShortcut definition combines that update with the following halving.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the antecedent is false, which correctly excludes a fixed point distinct from one. The value m = 1 satisfies the antecedent, as do m = 2 and arbitrarily large integers.",
+      "clause": "positive-start",
+      "conclusion": "For each allowed m, the conclusion must hold at that specific start. The witness k can depend on m, and the orbit begins with the value m used by the same universal binder.",
+      "definitions": "The Lean expression 1 ≤ m uses the natural-number order. It is equivalent to 0 < m and to m being a successor, so it matches the source restriction m ≥ 1.",
+      "dependencies": "This clause uses the order on natural numbers and the implication into the witness assertion. The recursive orbit uses the same m at index zero and preserves positivity because of the branch bounds.",
+      "hypotheses": "The proposition imposes 1 ≤ m on the initial state. Parity selects the subsequent updates for each current value. The existential claim is inside the implication and remains under the binder for m.",
+      "nonvacuity": "The starting hypothesis is achieved by every successor, including values of both parities. The available starting domain is unbounded, so checking any finite initial segment leaves further starts in scope.",
+      "quantifiers": "The binder ∀ m : ℕ ranges over all natural numbers. The hypothesis in the implication picks out exactly the naturals at least one, the same set of values as the positive integers quantified by Bloom and by both frozen languages.",
+      "scope_and_credit": "The frozen range agrees with Bloom's 'any integer' at least one and with the upstream hypothesis n > 0. Tao's density-one result and Bařina's finite computation are credited for their respective ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero gives the initial state and fails the positivity conjunct even at m = 1. The start one uses k = 2 through the orbit segment 1, 2, 1, and the start two uses the smallest admitted index k = 1.",
+      "clause": "positive-step-count",
+      "conclusion": "The witness must be a positive time at which the orbit equals one. Any such index satisfies the clause. Each initial value may have its own index.",
+      "definitions": "The bound 1 ≤ k is the Lean rendering of Bloom's k ≥ 1. The index k counts applications of the shortcut map because the recursor applies step once for each successor.",
+      "dependencies": "The witness bound uses natural-number order and conjunction with the recursor equality. The standard and shortcut clocks are related by increments of one on even states and two on odd states. The return from one handles the canonical standard declaration's zero-time witness.",
+      "hypotheses": "The start has already been restricted to m ≥ 1. The selected index must also satisfy k ≥ 1, and the right conjunct evaluates the orbit at that same index.",
+      "nonvacuity": "For m = 1 and k = 2 both conjuncts hold by direct evaluation, and the corresponding check at k = 0 fails. This demonstrates that positivity actually affects the set of witnesses at the smallest start.",
+      "quantifiers": "For each m satisfying the preceding implication, there exists a natural index k. The existential binder scopes over both the bound 1 ≤ k and the equality tested at k, giving a single witness for the two requirements.",
+      "scope_and_credit": "Bloom explicitly requires a positive count. Lagarias's 1985 discussion defines total stopping time using the least positive hit, and the frozen proposition requires only existence of such a positive hit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the recursor returns m, at index one it returns step m, and at index two it returns step (step m). Thus the index counts updates from the initial state, and the outputs at indices one and two for m = 1 are 2 and 1.",
+      "clause": "iterate-reaches-one",
+      "conclusion": "At the selected positive time k, the value returned by Nat.rec is exactly 1. This is the equality in Bloom's question and in both frozen language versions.",
+      "definitions": "The constant motive fun _ => ℕ makes each recursion result a natural number. The base argument m is the value at zero. The successor callback fun _ previous => step previous discards the predecessor index and applies the map once to the preceding state. Induction on the index identifies the recursor with k successive applications of T.",
+      "dependencies": "The equality uses the base and successor computation rules of Nat.rec and the fixed local step. The pinned upstream uses function iteration, and the time correspondence accounts for the standard rule's extra intermediate values.",
+      "hypotheses": "This equality is the second conjunct after 1 ≤ k and remains inside the implication from 1 ≤ m. Its only inputs are the specified start, the selected time, and the parity rule used at each previous state.",
+      "nonvacuity": "The equality is true at k = 1 for m = 2 and false at k = 1 for m = 1. To refute the universal assertion with a particular admissible m, the orbit must differ from 1 at every positive index.",
+      "quantifiers": "The final equality uses m from the universal binder as the starting state and k from the existential binder as the time. It compares the value of that one deterministic orbit with the natural numeral 1.",
+      "scope_and_credit": "This is the terminal equality in Bloom's complete question. The upstream open declaration encodes equivalent reachability of one. Tao's bound on a minimum and Bařina's finite verification supply related results with the scopes stated in the saved bibliography.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30bcfa6d64b0cbc81263c1b0e2f7f7e595c08af3b647f74bc66a2cf0901e555b",
+  "repository": "lean4human/L4H-20261212-172504-BC47-CollatzConjectureReachesOne",
+  "reviewer_operation": "site-review-0vgZir12UkIUHqWymAaOIWsRFf99ZlCdZMi1k6R_AKk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed Erdős Problems 1135 problem box contains one question. It defines f from the natural numbers to the natural numbers by halving even inputs and returning (3n + 1)/2 for odd inputs. It asks whether every integer m ≥ 1 has an integer k ≥ 1 such that f iterated k times at m equals 1. Both frozen language versions preserve these two branches, the order and scope of the quantifiers, both lower bounds, and exact equality to one. Lean defines that same map as step on ℕ. The remainders modulo two are zero and one, and the numerator is even in each selected quotient, so the computed map agrees at every input. The recursor returns m at index zero and applies the map once at each successor. Induction on k gives the required iterate at every natural index. Thus a proof answers the whole source question in the affirmative, and classically a proof of the negation yields a positive starting value that avoids one at every positive index. The source asks a single yes-or-no question and requires neither a least hitting time nor a bound uniform in the starting value.\n\nThe cited Formal Conjectures revision 9bc65daced6ad17f08f3fada894af359ce75c38b defines Erdos1135.erdos_1135 via type_of% CollatzConjecture.collatz_conjecture. The canonical declaration quantifies over n : ℕ and hn : n > 0 and asserts the existence of a natural index at which collatzStep reaches one. Write C for collatzStep. At an even current value T takes one C step. At an odd positive current value T takes two C steps, since the first moves to the even value 3n + 1 and the second halves it. For an orbit starting at m, define t₀ = 0 and obtain tⱼ₊₁ from tⱼ by adding one or two according to the parity of T iterated j times at m. Then the jth shortcut iterate is the tⱼth standard iterate. These times increase strictly and are unbounded. The only standard times omitted between consecutive shortcut times are odd-branch intermediates with value 3n + 1 ≥ 4. Hence a positive standard hitting time for one must be a shortcut endpoint of positive index. Conversely, a positive shortcut hitting index yields a positive standard time by this same correspondence. The canonical declaration permits time zero, which hits one only at m = 1. For that start T(1) = 2 and T applied twice returns one. This establishes both directions of equivalence, including the positive-time boundary. The canonical module's collatzShortcut uses exactly the branch values of the frozen target.\n\nThe pinned Erdős data classify problem 1135 as open. Both upstream conjecture declarations are stated with sorry. In the revision 4 bibliography, Collatz's 1986 source is a historical account, with 1986 recorded as sourceYear. Lagarias's 2010 overview describes the two maps, entry 42 of his annotated bibliography records the 1952 account, and his 1985 survey discusses stopping times. Bloom supplies the exact question and Formal Conjectures supplies the comparison formalization. Tao's Theorem 1.3 bounds an orbit minimum by a threshold that tends to infinity, on a set of starts of logarithmic density one. That bound can exceed one, and its domain can exclude starts. Bařina's published computational result covers the finite domain of positive starts below two to the seventy-first power. The same-revision bibliography assigns no written-proof or prior-solution role, consistent with the exact universal target and the scopes of the cited results.",
+  "source_digest": "9459fc27edb76e1cbaf6f0cdc8a61d765da20c35d81bdd7f146c5e56ed052a60",
+  "target_id": "proposition"
+}
