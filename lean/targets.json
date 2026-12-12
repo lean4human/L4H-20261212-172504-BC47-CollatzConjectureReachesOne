@@ -31,8 +31,8 @@
         "locator": "Collatz’s 1986 historical account, pp. 9–11. The conjecture and its equivalent shortcut map are explicit in Section 1 of Lagarias’s Overview and in the problem box of Erdős Problems 1135.",
         "path": "README.md",
         "prior_credit": "Lothar Collatz is the customary proposer. Jeffrey C. Lagarias documents the history and explains the equivalence of the two iteration rules. Thomas F. Bloom records the positive-step version. The Formal Conjectures Authors formalized the equivalent standard-step statement. Terence Tao proved an almost-everywhere orbit-minimum bound and David Bařina led computational verification over a finite range. 本题沿用洛塔尔·科拉茨的原猜想。拉加里亚斯梳理了历史及两种迭代定义的等价关系。布卢姆整理了迭代次数为正的题面。Formal Conjectures 作者形式化了等价的普通单步表述。陶哲轩给出了几乎处处成立的轨道最小值界，巴日纳主持了有限范围内的计算验证。",
-        "revision": "79c36abac4494efa031cbcd207c95d5e7dfc7e06",
-        "sha256": "dcf2d872faab4bcbc8c10d882187dbb32c09dec0aaa8cb28fc535a55cf51cbc2"
+        "revision": "8aeda74c199ceda1e93eead025e06520d4ba016f",
+        "sha256": "9459fc27edb76e1cbaf6f0cdc8a61d765da20c35d81bdd7f146c5e56ed052a60"
       },
       "state": "preparing",
       "target_digest": "a24bfb5a279b1d3dec7aa1baab2166a2ef7766b0ec9d97fed3ea37bfc5111f6a"
