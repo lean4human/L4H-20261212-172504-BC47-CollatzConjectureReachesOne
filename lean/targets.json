@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-172504-BC47-CollatzConjectureReachesOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define $T$ on the natural numbers by\n\n$$\nT(n)=\\begin{cases}\nn/2 & \\text{if } n \\equiv 0 \\pmod{2},\\\\\n(3n+1)/2 & \\text{if } n \\equiv 1 \\pmod{2}.\n\\end{cases}\n$$\n\nFor every positive integer $m$, is there a positive integer $k$ such that $T^{\\circ k}(m)=1$?",
+          "title": "The Collatz conjecture on reaching one from every positive integer",
+          "value": "This target fixes exactly what it means for every positive Collatz orbit to reach one. It gives a common statement for a universal proof or a counterexample orbit."
+        },
+        "zh": {
+          "statement": "在自然数上定义映射 $T$ 如下。\n\n$$\nT(n)=\\begin{cases}\nn/2 & n \\equiv 0 \\pmod{2},\\\\\n(3n+1)/2 & n \\equiv 1 \\pmod{2}.\n\\end{cases}\n$$\n\n对每个正整数 $m$，是否都存在正整数 $k$，使得 $T^{\\circ k}(m)=1$？",
+          "title": "科拉茨猜想中每个正整数的轨道都到达一",
+          "value": "这个命题明确了从任一正整数出发的科拉茨轨道到达一的含义，可用于核验全称证明或给出永不到达一的反例轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lothar Collatz"
+        ],
+        "locator": "Collatz’s 1986 historical account, pp. 9–11. The conjecture and its equivalent shortcut map are explicit in Section 1 of Lagarias’s Overview and in the problem box of Erdős Problems 1135.",
+        "path": "README.md",
+        "prior_credit": "Lothar Collatz is the customary proposer. Jeffrey C. Lagarias documents the history and explains the equivalence of the two iteration rules. Thomas F. Bloom records the positive-step version. The Formal Conjectures Authors formalized the equivalent standard-step statement. Terence Tao proved an almost-everywhere orbit-minimum bound and David Bařina led computational verification over a finite range. 本题沿用洛塔尔·科拉茨的原猜想。拉加里亚斯梳理了历史及两种迭代定义的等价关系。布卢姆整理了迭代次数为正的题面。Formal Conjectures 作者形式化了等价的普通单步表述。陶哲轩给出了几乎处处成立的轨道最小值界，巴日纳主持了有限范围内的计算验证。",
+        "revision": "79c36abac4494efa031cbcd207c95d5e7dfc7e06",
+        "sha256": "dcf2d872faab4bcbc8c10d882187dbb32c09dec0aaa8cb28fc535a55cf51cbc2"
+      },
+      "state": "preparing",
+      "target_digest": "a24bfb5a279b1d3dec7aa1baab2166a2ef7766b0ec9d97fed3ea37bfc5111f6a"
+    }
+  }
 }
